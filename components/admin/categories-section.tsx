@@ -16,7 +16,6 @@ import {
   Plus,
   Search,
   ShieldCheck,
-  Smartphone,
   Trash2,
   X,
 } from "lucide-react"
@@ -33,6 +32,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { CategoryEditor } from "./category-editor"
 import { CategoryIcon, categoryVisual } from "./category-visual"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 const action =
   "orders-button flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border px-3 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-30"
@@ -150,19 +150,19 @@ export function CategoriesSection() {
 
   return (
     <div className="categories-section flex flex-col gap-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <AdminPageHero banner="top">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="admin-eyebrow">
             Organização do cardápio
           </p>
           <h1
             ref={heading}
             tabIndex={-1}
-            className="font-display text-3xl font-bold tracking-tight outline-none sm:text-4xl"
+            className="admin-page-title text-3xl tracking-tight outline-none sm:text-5xl sm:leading-[1.05]"
           >
-            Categorias<span className="text-primary">.</span>
+            <span className="text-gold italic">Categorias</span>.
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/65">
             Dê forma ao seu cardápio. Organize os produtos e defina o que vem primeiro.
           </p>
         </div>
@@ -177,9 +177,9 @@ export function CategoriesSection() {
           <Plus aria-hidden="true" className="h-4 w-4" />
           Nova categoria
         </button>
-      </header>
+      </AdminPageHero>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <div className="stat-grid grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {[
           {
             label: "Categorias",
@@ -490,69 +490,122 @@ export function CategoriesSection() {
 
         <aside className="grid min-w-0 gap-4 md:grid-cols-2 xl:sticky xl:top-6 xl:grid-cols-1">
           <section
-            className="min-w-0 rounded-2xl border border-border bg-card p-5"
+            className="dashboard-panel relative min-w-0 overflow-hidden rounded-3xl border border-border bg-card p-5 sm:p-6"
             aria-labelledby="category-preview-heading"
           >
-            <div className="flex items-center gap-2 text-primary">
-              <Smartphone aria-hidden="true" className="h-4 w-4" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.15em]">Visão do cliente</span>
-            </div>
-            <h2 id="category-preview-heading" className="mt-3 font-display text-lg font-bold">
-              Um cardápio organizado
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-24 h-64 w-64 rounded-full bg-primary/[0.09] blur-3xl" />
+            <p className="admin-eyebrow !mb-2">Visão do cliente</p>
+            <h2 id="category-preview-heading" className="font-serif text-2xl font-medium tracking-tight">
+              Um cardápio <span className="text-gold italic">organizado</span>
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               {reordering
                 ? "Acompanhe como a nova sequência ficará depois de salvar."
                 : "Seus clientes navegam pelas categorias nesta sequência."}
             </p>
-            <div className="mt-5 overflow-hidden rounded-xl border border-border bg-background p-3">
-              <div className="mb-3 flex gap-1.5" aria-hidden="true">
-                <span className="h-1.5 w-1.5 rounded-full bg-border" />
-                <span className="h-1.5 w-1.5 rounded-full bg-border" />
-                <span className="h-1.5 w-1.5 rounded-full bg-border" />
-              </div>
-              <div className="flex gap-2 overflow-x-auto pb-2" aria-label="Prévia das abas do cardápio">
-                {ordered
-                  .filter((cat) => counts.get(cat.id)?.active)
-                  .map((cat, index) => (
-                    <span
-                      key={cat.id}
-                      className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-2 text-[10px] font-semibold ${index === 0 ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}
-                    >
-                      <CategoryIcon icon={cat.icon} className="h-3 w-3" />
-                      {cat.name}
+
+            {/* Mockup do celular com a vitrine real */}
+            <div className="relative mx-auto mt-7 w-full max-w-[250px]">
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-1/2 h-10 w-3/4 -translate-x-1/2 rounded-full bg-primary/25 blur-2xl" />
+              <span aria-hidden="true" className="absolute -left-[3px] top-24 h-10 w-[3px] rounded-l-sm bg-gradient-to-b from-[#4a3c2a] to-[#2a231b]" />
+              <span aria-hidden="true" className="absolute -left-[3px] top-36 h-14 w-[3px] rounded-l-sm bg-gradient-to-b from-[#4a3c2a] to-[#2a231b]" />
+              <span aria-hidden="true" className="absolute -right-[3px] top-28 h-16 w-[3px] rounded-r-sm bg-gradient-to-b from-[#4a3c2a] to-[#2a231b]" />
+              <div className="phone-frame relative rounded-[2.4rem] p-[7px]">
+                <div className="relative overflow-hidden rounded-[2rem] bg-[hsl(30_10%_4%)]" aria-label="Prévia da vitrine no celular">
+                  {/* barra de status + dynamic island */}
+                  <div aria-hidden="true" className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-[9px] text-[8px] font-semibold text-white/85">
+                    <span>9:41</span>
+                    <span className="h-[17px] w-[68px] rounded-full bg-black" />
+                    <span className="flex items-end gap-[2px]">
+                      <span className="h-[4px] w-[2px] rounded-sm bg-white/85" />
+                      <span className="h-[6px] w-[2px] rounded-sm bg-white/85" />
+                      <span className="h-[8px] w-[2px] rounded-sm bg-white/85" />
+                      <span className="ml-1 h-[7px] w-[13px] rounded-[2px] border border-white/70 p-[1px]"><span className="block h-full w-3/4 rounded-[1px] bg-white/85" /></span>
                     </span>
-                  ))}
-                {!visibleCount && (
-                  <span className="text-xs leading-relaxed text-muted-foreground">
-                    As categorias aparecem aqui quando têm produtos ativos.
-                  </span>
-                )}
-              </div>
-              {ordered
-                .filter((cat) => counts.get(cat.id)?.active)
-                .slice(0, 3)
-                .map((cat) => (
-                  <div
-                    key={cat.id}
-                    className="mt-3 flex min-w-0 items-center gap-2.5 rounded-lg bg-card p-2.5"
-                  >
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${categoryVisual(cat.icon).tone}`}
-                    >
-                      <CategoryIcon icon={cat.icon} className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="break-words text-[11px] font-semibold">{cat.name}</p>
-                      <p className="mt-0.5 text-[9px] text-muted-foreground">
-                        {plural(counts.get(cat.id)?.active ?? 0, "produto")}{" "}
-                        {counts.get(cat.id)?.active === 1 ? "ativo" : "ativos"}
+                  </div>
+
+                  {/* mini hero com o render 3D */}
+                  <div className="relative h-36 overflow-hidden" aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/3d/hero-mobile-720.webp" alt="" className="h-full w-full object-cover object-[50%_28%]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[hsl(30_10%_4%)] via-[hsl(30_10%_4%/0.35)] to-[hsl(30_10%_4%/0.5)]" />
+                    <div className="absolute inset-x-0 bottom-0 px-3.5 pb-2.5">
+                      <p className="text-[6px] font-medium uppercase tracking-[0.3em] text-primary">O melhor da cidade</p>
+                      <p className="mt-0.5 font-serif text-[19px] font-medium leading-none text-white">
+                        Rei dos <span className="text-gold italic">Salgados</span>
                       </p>
                     </div>
                   </div>
-                ))}
+
+                  {/* abas de categoria, iguais as da vitrine */}
+                  <div className="relative border-y border-white/[0.06] bg-black/40 py-2" aria-label="Prévia das abas do cardápio">
+                    <div className="flex gap-1.5 overflow-hidden px-3">
+                      {ordered
+                        .filter((cat) => counts.get(cat.id)?.active)
+                        .map((cat, index) => (
+                          <span
+                            key={cat.id}
+                            className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[8.5px] font-medium ${index === 0 ? "border-primary/60 bg-primary/15 text-primary shadow-[0_0_14px_-4px_hsl(40_66%_56%/0.6)]" : "border-white/[0.08] text-white/55"}`}
+                          >
+                            <CategoryIcon icon={cat.icon} className="h-2.5 w-2.5" />
+                            {cat.name}
+                          </span>
+                        ))}
+                      {!visibleCount && (
+                        <span className="text-[9px] leading-relaxed text-white/50">
+                          As categorias aparecem aqui quando têm produtos ativos.
+                        </span>
+                      )}
+                    </div>
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[hsl(30_10%_4%)] to-transparent" />
+                  </div>
+
+                  {/* secoes com um produto real de cada categoria */}
+                  <div className="space-y-3 px-3 pb-6 pt-3">
+                    {ordered
+                      .filter((cat) => counts.get(cat.id)?.active)
+                      .slice(0, 3)
+                      .map((cat) => {
+                        const product = menuItems.find((item) => item.category === cat.id && item.available !== false)
+                        const prices = product?.variants?.filter((variant) => variant.available).map((variant) => variant.price) ?? []
+                        const price = prices.length ? Math.min(...prices) : product?.price ?? 0
+                        return (
+                          <div key={cat.id} className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-primary/35 text-primary">
+                                <CategoryIcon icon={cat.icon} className="h-2 w-2" />
+                              </span>
+                              <p className="min-w-0 truncate font-serif text-[11px] font-medium text-white">{cat.name}</p>
+                              <span className="hairline h-px flex-1" />
+                              <span className="shrink-0 text-[6.5px] uppercase tracking-[0.18em] text-white/45">
+                                {counts.get(cat.id)?.active ?? 0} {counts.get(cat.id)?.active === 1 ? "item" : "itens"}
+                              </span>
+                            </div>
+                            {product && (
+                              <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-white/[0.06] bg-[linear-gradient(180deg,hsl(30_9%_8%),hsl(30_9%_6%))] p-1.5">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={product.image} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-lg object-cover ring-1 ring-white/[0.06]" />
+                                <div className="min-w-0 flex-1">
+                                  <p className="truncate text-[9px] font-semibold text-white">{product.name}</p>
+                                  <p className="text-gold font-serif text-[9.5px] font-semibold">
+                                    {prices.length > 1 && <span className="mr-0.5 font-sans text-[6px] uppercase tracking-[0.1em] text-white/45">a partir de</span>}
+                                    R$ {price.toFixed(2).replace(".", ",")}
+                                  </p>
+                                </div>
+                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#f7e7b4,#e2b85c_45%,#b98a32)] text-[10px] font-bold leading-none text-[#1d1405]">+</span>
+                              </div>
+                            )}
+                          </div>
+                        )
+                      })}
+                  </div>
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[hsl(30_10%_4%)] to-transparent" />
+                  <span aria-hidden="true" className="absolute bottom-1.5 left-1/2 h-1 w-20 -translate-x-1/2 rounded-full bg-white/60" />
+                </div>
+              </div>
             </div>
-            <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-relaxed text-muted-foreground">
+
+            <p className="mt-8 flex items-start gap-1.5 text-[10px] leading-relaxed text-muted-foreground">
               <Eye aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0" />A prévia mostra apenas categorias
               com produtos ativos.
             </p>
@@ -562,10 +615,10 @@ export function CategoriesSection() {
             </a>
           </section>
           <section
-            className="rounded-2xl border border-border bg-card p-5"
+            className="dashboard-panel rounded-3xl border border-border bg-card p-5 sm:p-6"
             aria-labelledby="category-distribution-heading"
           >
-            <h2 id="category-distribution-heading" className="font-display text-base font-bold">
+            <h2 id="category-distribution-heading" className="font-serif text-xl font-medium tracking-tight">
               Distribuição de produtos
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">

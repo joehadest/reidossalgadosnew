@@ -3,44 +3,59 @@
 @tailwind utilities;
 
 @layer base {
+  /* Tema "Royal Noir": preto quente + ouro envelhecido (vitrine, login e painel). */
   :root {
-    --background: 0 0% 5%;
-    --foreground: 45 100% 96%;
-    --card: 0 0% 8%;
-    --card-foreground: 45 100% 96%;
-    --popover: 0 0% 8%;
-    --popover-foreground: 45 100% 96%;
-    --primary: 48 100% 50%;
-    --primary-foreground: 0 0% 5%;
-    --secondary: 0 0% 14%;
-    --secondary-foreground: 45 100% 96%;
-    --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 48 100% 50%;
-    --accent-foreground: 0 0% 5%;
-    --destructive: 0 84.2% 60.2%;
+    --background: 30 10% 4%;
+    --foreground: 40 30% 94%;
+    --card: 30 9% 7%;
+    --card-foreground: 40 30% 94%;
+    --popover: 30 9% 7%;
+    --popover-foreground: 40 30% 94%;
+    --primary: 40 66% 56%;
+    --primary-foreground: 30 30% 6%;
+    --secondary: 30 7% 11%;
+    --secondary-foreground: 40 30% 94%;
+    --muted: 30 7% 11%;
+    --muted-foreground: 35 10% 62%;
+    --accent: 40 66% 56%;
+    --accent-foreground: 30 30% 6%;
+    --destructive: 0 72% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 48 100% 50%;
+    --border: 35 12% 14%;
+    --input: 35 12% 14%;
+    --ring: 40 66% 56%;
     --radius: 0.75rem;
-    --chart-1: 48 100% 50%;
-    --chart-2: 48 80% 40%;
-    --chart-3: 0 0% 30%;
-    --chart-4: 0 0% 50%;
-    --chart-5: 48 60% 60%;
-    --sidebar-background: 0 0% 5%;
-    --sidebar-foreground: 45 100% 96%;
-    --sidebar-primary: 48 100% 50%;
-    --sidebar-primary-foreground: 0 0% 5%;
-    --sidebar-accent: 0 0% 14%;
-    --sidebar-accent-foreground: 45 100% 96%;
-    --sidebar-border: 0 0% 16%;
-    --sidebar-ring: 48 100% 50%;
+    --chart-1: 40 66% 56%;
+    --chart-2: 36 58% 40%;
+    --chart-3: 30 8% 30%;
+    --chart-4: 35 10% 50%;
+    --chart-5: 44 70% 72%;
+    --sidebar-background: 30 10% 4%;
+    --sidebar-foreground: 40 30% 94%;
+    --sidebar-primary: 40 66% 56%;
+    --sidebar-primary-foreground: 30 30% 6%;
+    --sidebar-accent: 30 7% 11%;
+    --sidebar-accent-foreground: 40 30% 94%;
+    --sidebar-border: 35 12% 14%;
+    --sidebar-ring: 40 66% 56%;
+    --gold-1: #f7e7b4;
+    --gold-2: #e2b85c;
+    --gold-3: #b98a32;
+    --gold-4: #7a5418;
   }
 }
 
 @layer base {
+  .storefront {
+    --background: 30 10% 4%;
+    --card: 30 9% 7%;
+  }
+
+  ::selection {
+    background: hsl(40 66% 56% / 0.35);
+    color: hsl(40 30% 98%);
+  }
+
   * {
     @apply border-border;
   }
@@ -70,7 +85,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(48 100% 50%);
+  background: #b98a32;
 }
 
 @property --hint-angle {
@@ -99,27 +114,452 @@
 }
 
 @layer components {
+  /* ---------- Vitrine: utilitarios "luxo" ---------- */
+
+  .text-gold {
+    background: linear-gradient(176deg, var(--gold-1) 8%, var(--gold-2) 42%, var(--gold-3) 72%, var(--gold-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase text-primary;
+    letter-spacing: 0.28em;
+  }
+
+  .eyebrow::before,
+  .eyebrow.eyebrow-both::after {
+    content: "";
+    @apply h-px w-8;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary)));
+  }
+
+  .eyebrow.eyebrow-both::after {
+    background: linear-gradient(270deg, transparent, hsl(var(--primary)));
+  }
+
+  .btn-gold {
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold transition-[transform,box-shadow,filter] duration-300;
+    color: #1d1405;
+    background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 38%, var(--gold-3) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -1px 0 rgb(0 0 0 / 0.18),
+      0 12px 32px -12px rgb(226 184 92 / 0.55);
+  }
+
+  .btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -1px 0 rgb(0 0 0 / 0.18),
+      0 18px 40px -12px rgb(226 184 92 / 0.7);
+  }
+
+  .btn-gold:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-gold:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border font-semibold text-foreground backdrop-blur-md transition-colors duration-300;
+    border-color: rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.04);
+  }
+
+  .btn-glass:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    background: hsl(var(--primary) / 0.08);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.45), transparent);
+  }
+
+  .card-luxe {
+    @apply relative rounded-2xl border transition-[border-color,box-shadow] duration-500;
+    background:
+      radial-gradient(120% 80% at 0% 0%, hsl(40 66% 56% / 0.06), transparent 55%),
+      linear-gradient(180deg, hsl(30 9% 8%), hsl(30 9% 6%));
+    border-color: hsl(35 12% 13%);
+  }
+
+  .card-luxe:hover {
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow:
+      0 24px 48px -24px rgb(0 0 0 / 0.9),
+      0 0 0 1px hsl(var(--primary) / 0.08),
+      0 0 40px -12px hsl(var(--primary) / 0.18);
+  }
+
+  .glass-bar {
+    background: hsl(30 10% 4% / 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  /* textura de grao de filme sobre a vitrine */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .crown-loader {
+    animation: crown-float 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 18px 30px rgb(226 184 92 / 0.25));
+  }
+
+  @keyframes crown-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  .loader-bar {
+    position: relative;
+    overflow: hidden;
+    background: hsl(40 66% 56% / 0.15);
+  }
+
+  .loader-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, #e2b85c, transparent);
+    animation: loader-sweep 1.4s ease-in-out infinite;
+  }
+
+  @keyframes loader-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .storefront *,
+    .crown-loader,
+    .loader-bar::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Painel: mesma paleta Royal Noir, com superficies levemente mais claras para leitura de dados */
   .admin-workspace,
   .admin-mobile-navigation,
   .admin-menu-dialog,
   .admin-orders-dialog {
-    --background: 225 17% 7%;
-    --foreground: 220 14% 94%;
-    --card: 225 14% 10%;
-    --card-foreground: 220 14% 94%;
-    --secondary: 225 12% 15%;
-    --muted: 225 12% 15%;
-    --muted-foreground: 220 9% 64%;
-    --border: 225 11% 18%;
+    --background: 30 10% 5%;
+    --foreground: 40 25% 93%;
+    --card: 30 8% 8.5%;
+    --card-foreground: 40 25% 93%;
+    --secondary: 30 7% 13%;
+    --muted: 30 7% 13%;
+    --muted-foreground: 35 9% 63%;
+    --border: 35 11% 15.5%;
     color: hsl(var(--foreground));
   }
 
   .admin-workspace {
-    background-image: radial-gradient(ellipse at 90% 0%, hsl(48 100% 50% / 0.025), transparent 35%);
+    background-image:
+      radial-gradient(60% 40% at 100% 0%, hsl(40 66% 56% / 0.06), transparent 70%),
+      radial-gradient(40% 30% at 0% 100%, hsl(40 66% 56% / 0.03), transparent 70%);
+    background-attachment: fixed;
   }
 
   .dashboard-panel {
-    box-shadow: 0 3px 18px rgb(0 0 0 / 0.08);
+    background-image: linear-gradient(180deg, hsl(40 66% 56% / 0.025), transparent 40%);
+    box-shadow:
+      inset 0 1px 0 hsl(40 66% 80% / 0.04),
+      0 12px 32px -18px rgb(0 0 0 / 0.7);
+  }
+
+  /* Botoes primarios do painel com acabamento em ouro */
+  :is(.admin-workspace, .admin-mobile-navigation, .admin-menu-dialog, .admin-orders-dialog, [role="dialog"], [role="alertdialog"]) :is(button, a).bg-primary {
+    background-image: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 40%, var(--gold-3) 100%);
+    color: #1d1405;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      inset 0 -1px 0 rgb(0 0 0 / 0.15),
+      0 10px 24px -14px rgb(226 184 92 / 0.6);
+  }
+
+  :is(.admin-workspace, .admin-mobile-navigation, .admin-menu-dialog, .admin-orders-dialog, [role="dialog"], [role="alertdialog"]) :is(button, a).bg-primary:not(:disabled):hover {
+    filter: brightness(1.07);
+  }
+
+  /* ---------- Modais (Radix): vidro escuro + filete de ouro ---------- */
+  .luxe-overlay {
+    background:
+      radial-gradient(60% 50% at 50% 40%, hsl(40 66% 30% / 0.10), transparent 70%),
+      hsl(30 20% 2% / 0.72);
+    -webkit-backdrop-filter: blur(8px) saturate(1.2);
+    backdrop-filter: blur(8px) saturate(1.2);
+  }
+
+  .luxe-dialog {
+    background-image:
+      radial-gradient(120% 50% at 50% 0%, hsl(40 66% 56% / 0.075), transparent 60%),
+      linear-gradient(180deg, hsl(30 9% 9.5%), hsl(30 9% 6.5%));
+    border-color: hsl(38 30% 40% / 0.18);
+    box-shadow:
+      0 50px 120px -30px rgb(0 0 0 / 0.9),
+      0 0 0 1px hsl(40 66% 56% / 0.05),
+      inset 0 1px 0 hsl(40 60% 85% / 0.07);
+  }
+
+  .luxe-dialog::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, hsl(40 70% 65% / 0.7), transparent);
+  }
+
+  .luxe-dialog :is(h2, [role="heading"]).font-display,
+  .luxe-dialog h2:not([class*="font-"]) {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .luxe-dialog-close,
+  .orders-detail-dialog > button:last-child,
+  .menu-editor-dialog > button:last-child {
+    border: 1px solid rgb(255 255 255 / 0.08);
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  .luxe-dialog-close:hover,
+  .orders-detail-dialog > button:last-child:hover,
+  .menu-editor-dialog > button:last-child:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    background: hsl(var(--primary) / 0.08);
+  }
+
+  /* campos dentro do painel e dos modais */
+  :is(.admin-workspace, .luxe-dialog) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  :is(.admin-workspace, .luxe-dialog) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus {
+    border-color: hsl(var(--primary) / 0.55);
+    box-shadow: 0 0 0 4px hsl(var(--primary) / 0.1);
+    outline: none;
+  }
+
+  /* ---------- Painel: componentes premium ---------- */
+  .admin-eyebrow {
+    @apply mb-3 inline-flex items-center gap-3 text-[10px] font-semibold uppercase text-primary;
+    letter-spacing: 0.26em;
+  }
+
+  .admin-eyebrow::before {
+    content: "";
+    @apply h-px w-7;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary)));
+  }
+
+  .metric-card {
+    position: relative;
+    overflow: hidden;
+    background-image:
+      radial-gradient(90% 70% at 100% 0%, hsl(40 66% 56% / 0.07), transparent 60%),
+      linear-gradient(180deg, hsl(30 8% 9.5%), hsl(30 8% 7.5%));
+  }
+
+  .metric-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(40 70% 65% / 0.35), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .metric-card:hover::after {
+    opacity: 1;
+  }
+
+  .metric-card-featured {
+    border-color: hsl(40 66% 56% / 0.28);
+    background-image:
+      radial-gradient(100% 80% at 100% 0%, hsl(40 66% 56% / 0.16), transparent 60%),
+      linear-gradient(180deg, hsl(34 14% 11%), hsl(30 9% 7.5%));
+  }
+
+  .gold-icon {
+    @apply flex items-center justify-center rounded-full text-primary;
+    background: radial-gradient(circle at 30% 25%, hsl(40 66% 56% / 0.22), hsl(40 66% 56% / 0.06));
+    box-shadow: inset 0 0 0 1px hsl(40 66% 56% / 0.28), 0 6px 18px -8px hsl(40 66% 56% / 0.5);
+  }
+
+  .segmented {
+    @apply flex rounded-full border p-1;
+    border-color: rgb(255 255 255 / 0.07);
+    background: rgb(255 255 255 / 0.02);
+  }
+
+  .segmented > [aria-pressed="true"] {
+    color: #1d1405;
+    background-image: linear-gradient(180deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 6px 16px -8px rgb(226 184 92 / 0.6);
+  }
+
+  .admin-topbar {
+    background: hsl(30 10% 4% / 0.75) !important;
+  }
+
+  .admin-sidebar-surface {
+    background-image:
+      radial-gradient(120% 40% at 0% 0%, hsl(40 66% 56% / 0.07), transparent 60%),
+      linear-gradient(180deg, hsl(30 9% 6.5%), hsl(30 10% 4.5%));
+  }
+
+  .chart-glow {
+    filter: drop-shadow(0 6px 14px hsl(40 66% 56% / 0.45));
+  }
+
+  /* ---------- Banner das paginas: acoes em vidro/pilula ---------- */
+  .admin-hero :is(a, button) {
+    border-radius: 9999px;
+  }
+
+  .admin-hero :is(a, button):not(.bg-primary) {
+    border-color: rgb(255 255 255 / 0.1);
+    background-color: rgb(255 255 255 / 0.04);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .admin-hero :is(a, button):not(.bg-primary):not(:disabled):hover {
+    border-color: hsl(var(--primary) / 0.45);
+    background-color: hsl(var(--primary) / 0.08);
+  }
+
+  .admin-hero :is(a, button).bg-primary {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  /* ---------- Cards de estatisticas de todas as paginas (mesmo estilo do dashboard) ---------- */
+  .admin-workspace .stat-grid > :is(section, article, button, div) {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background-image:
+      radial-gradient(90% 70% at 100% 0%, hsl(40 66% 56% / 0.07), transparent 60%),
+      linear-gradient(180deg, hsl(30 8% 9.5%), hsl(30 8% 7.5%));
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .admin-workspace .stat-grid > :is(section, article, button, div):hover {
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  .admin-workspace .stat-grid > :is(section, article, button, div)::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(40 70% 65% / 0.35), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .admin-workspace .stat-grid > :is(section, article, button, div):hover::after,
+  .admin-workspace .stat-grid > [aria-pressed="true"]::after {
+    opacity: 1;
+  }
+
+  .admin-workspace .stat-grid > :first-child,
+  .admin-workspace .stat-grid > .stat-featured {
+    border-color: hsl(40 66% 56% / 0.26);
+    background-image:
+      radial-gradient(100% 80% at 100% 0%, hsl(40 66% 56% / 0.15), transparent 60%),
+      linear-gradient(180deg, hsl(34 14% 11%), hsl(30 9% 7.5%));
+  }
+
+  /* icones dos cards: medalhoes dourados */
+  .admin-workspace .stat-grid :is(span, div):is([class*="h-8 w-8"], [class*="h-9 w-9"], [class*="h-10 w-10"]).items-center.justify-center {
+    border-radius: 9999px;
+    color: hsl(var(--primary));
+    background: radial-gradient(circle at 30% 25%, hsl(40 66% 56% / 0.22), hsl(40 66% 56% / 0.06));
+    box-shadow: inset 0 0 0 1px hsl(40 66% 56% / 0.28), 0 6px 18px -8px hsl(40 66% 56% / 0.5);
+  }
+
+  .admin-workspace .stat-grid :is(p, span, h2).text-xs.font-medium.text-muted-foreground {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* chips de icone das secoes (ex.: cabecalhos de cartoes) em medalhao dourado */
+  .admin-workspace :is(span, div).rounded-xl.bg-primary\/10.text-primary.items-center.justify-center {
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 25%, hsl(40 66% 56% / 0.22), hsl(40 66% 56% / 0.06));
+    box-shadow: inset 0 0 0 1px hsl(40 66% 56% / 0.28);
+  }
+
+  /* titulos dos paineis na serifada */
+  .admin-workspace .dashboard-panel :is(h2, h3).font-display {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .admin-workspace .dashboard-panel {
+    border-radius: 1.5rem;
+  }
+
+  /* moldura de celular (previa da vitrine no painel) */
+  .phone-frame {
+    background: linear-gradient(145deg, #4a3c2a 0%, #1a1612 32%, #2a231b 64%, #5a4831 100%);
+    box-shadow:
+      0 34px 60px -24px rgb(0 0 0 / 0.95),
+      0 0 0 1px hsl(40 66% 56% / 0.22),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      inset 0 0 0 1px rgb(0 0 0 / 0.6);
+  }
+
+  .phone-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.07) 0%, transparent 28%, transparent 70%, rgb(255 255 255 / 0.04) 100%);
+  }
+
+  /* Titulos de pagina do painel na serifada da marca */
+  .admin-page-title {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
 
   .orders-button {
@@ -153,7 +593,7 @@
 
   .dashboard-metric:hover {
     border-color: hsl(var(--primary) / 0.3);
-    background-color: hsl(225 14% 12%);
+    background-color: hsl(30 8% 10.5%);
   }
 
   .dashboard-icon-button {
@@ -219,5 +659,16 @@
     @apply fixed z-50 flex flex-col overflow-y-auto border border-border bg-background;
     @apply inset-x-0 bottom-0 max-h-[92dvh] w-full rounded-t-2xl;
     @apply sm:inset-4 sm:m-auto sm:max-h-[90vh] sm:max-w-md sm:rounded-2xl;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }

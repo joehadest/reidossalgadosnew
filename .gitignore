@@ -28,3 +28,5 @@ next-env.d.ts
 
 # temp
 _tmp_*
+# renders brutos do Blender (regeneraveis via design/blender/rei_scene.py)
+/design/blender/renders/

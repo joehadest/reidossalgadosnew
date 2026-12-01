@@ -75,7 +75,7 @@ export function HoursBulkDialog({
           onPointerDownOutside={(event) => event.preventDefault()}
         >
           <header className="shrink-0 border-b border-border px-5 py-5 pr-16 sm:px-6 sm:pr-16">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <p className="admin-eyebrow">
               Edição da semana
             </p>
             <DialogTitle ref={title} tabIndex={-1} className="font-display text-xl font-bold outline-none">

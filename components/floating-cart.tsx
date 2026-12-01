@@ -20,17 +20,17 @@ export function FloatingCart({ onClick }: FloatingCartProps) {
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", damping: 20, stiffness: 300 }}
           onClick={onClick}
-          className="fixed bottom-6 left-4 right-4 z-40 mx-auto max-w-md flex items-center justify-between rounded-2xl bg-primary px-5 py-4 text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors md:hidden"
+          className="btn-gold !transition-[filter,box-shadow] fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-4 right-4 z-40 mx-auto max-w-md !justify-between !rounded-2xl px-5 py-4 md:hidden"
           aria-label={`Ver carrinho - ${totalItems} itens`}
         >
           <div className="flex items-center gap-3">
             <div className="relative">
               <ShoppingBag className="h-5 w-5" />
-              <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-background text-foreground text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1d1405] px-0.5 text-[10px] font-bold text-[#f7e7b4]">
                 {totalItems}
               </span>
             </div>
-            <span className="text-sm font-semibold">Ver Carrinho</span>
+            <span className="text-sm font-semibold">Ver carrinho</span>
           </div>
           <span className="font-display font-bold">
             R$ {totalPrice.toFixed(2).replace(".", ",")}

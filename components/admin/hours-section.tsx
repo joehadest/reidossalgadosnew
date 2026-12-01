@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import type { StoreNavigationGuard } from "./store-info-section"
 import { HoursBulkDialog } from "./hours-bulk-dialog"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 const primary =
   "flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4 sm:text-sm"
@@ -275,19 +276,19 @@ export function HoursSection({
 
   return (
     <div className="hours-section flex flex-col gap-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <AdminPageHero banner="top">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="admin-eyebrow">
             O ritmo da sua loja
           </p>
           <h1
             ref={heading}
             tabIndex={-1}
-            className="font-display text-3xl font-bold tracking-tight outline-none sm:text-4xl"
+            className="admin-page-title text-3xl tracking-tight outline-none sm:text-5xl sm:leading-[1.05]"
           >
-            Horários<span className="text-primary">.</span>
+            <span className="text-gold italic">Horários</span>.
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/65">
             Defina quando sua loja atende e mantenha seus clientes bem informados.
           </p>
         </div>
@@ -300,8 +301,8 @@ export function HoursSection({
           <Copy aria-hidden="true" className="h-4 w-4 text-primary" />
           Aplicar em vários dias
         </button>
-      </header>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      </AdminPageHero>
+      <div className="stat-grid grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map(({ label, value, help, Icon, tone }) => (
           <section
             key={label}

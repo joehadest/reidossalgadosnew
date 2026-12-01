@@ -99,33 +99,56 @@ export function MenuSection() {
   }
 
   return (
-    <section id="cardapio" className="py-12 scroll-mt-20">
-      <div className="mx-auto max-w-7xl px-4">
+    <section id="cardapio" className="relative scroll-mt-20 pb-20 pt-20 sm:pt-28">
+      {/* brilho dourado difuso atras do titulo */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(50%_60%_at_50%_0%,hsl(40_66%_56%/0.09),transparent_70%)]" />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center text-center"
         >
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Cardapio</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Escolha seus salgados favoritos</p>
+          <picture>
+            <source type="image/avif" srcSet="/3d/crown-256.avif 256w, /3d/crown-640.avif 640w" sizes="96px" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/3d/crown-256.webp"
+              srcSet="/3d/crown-256.webp 256w, /3d/crown-640.webp 640w"
+              sizes="104px"
+              alt=""
+              aria-hidden
+              width={96}
+              height={54}
+              loading="lazy"
+              className="h-auto w-24 drop-shadow-[0_12px_24px_rgba(226,184,92,0.25)]"
+            />
+          </picture>
+          <p className="eyebrow eyebrow-both mt-6">Nosso cardápio</p>
+          <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+            Escolha seus <span className="text-gold italic">favoritos</span>
+          </h2>
+          <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-[15px]">
+            Salgados frescos, feitos com amor e os melhores ingredientes.
+          </p>
         </motion.div>
 
         {/* Search */}
-        <div className="mt-6 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="relative mx-auto mt-10 max-w-xl">
+          <Search className="pointer-events-none absolute left-5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-primary/80" />
           <input
             type="text"
-            placeholder="Buscar no cardapio..."
+            placeholder="Buscar no cardápio..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-border bg-card px-10 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
-            aria-label="Buscar item no cardapio"
+            className="w-full rounded-full border border-white/[0.08] bg-white/[0.03] py-3.5 pl-12 pr-20 text-base text-foreground backdrop-blur placeholder:text-muted-foreground/70 transition-[border-color,box-shadow] focus:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/10 sm:text-sm"
+            aria-label="Buscar item no cardápio"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground"
+              className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
             >
               Limpar
             </button>
@@ -135,18 +158,18 @@ export function MenuSection() {
 
       {/* Categories - barra fixa que acompanha a rolagem */}
       {!searchQuery && categoriesWithItems.length > 0 && (
-        <div className="sticky top-[60px] z-40 mt-6 border-b border-border bg-background/95 backdrop-blur-md">
-          <div className="mx-auto max-w-7xl px-4">
+        <div className="glass-bar sticky top-[72px] z-40 mt-10 border-y border-white/[0.06]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div ref={navRef} className="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
               {categoriesWithItems.map((cat) => (
                 <button
                   key={cat.id}
                   data-category={cat.id}
                   onClick={() => scrollToCategory(cat.id)}
-                  className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-medium transition-all ${
+                  className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition-all duration-300 ${
                     activeCategory === cat.id
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/30"
+                      ? "border-primary/60 bg-primary/15 text-primary shadow-[0_0_24px_-6px_hsl(40_66%_56%/0.5)]"
+                      : "border-white/[0.07] text-muted-foreground hover:border-primary/30 hover:text-foreground"
                   }`}
                 >
                   {iconMap[cat.icon]}
@@ -158,18 +181,18 @@ export function MenuSection() {
         </div>
       )}
 
-      <div className="mx-auto max-w-7xl px-4">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Closed overlay */}
         {!isOpen && (
-          <div className="mt-8 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 text-center">
-            <p className="font-semibold text-amber-600 dark:text-amber-400">Estamos fechados no momento</p>
-            <p className="text-sm text-muted-foreground mt-1">Pedidos temporariamente indisponiveis. Volte em breve!</p>
+          <div className="mt-8 rounded-2xl border border-primary/25 bg-primary/[0.06] p-6 text-center">
+            <p className="font-serif text-lg text-primary">Estamos fechados no momento</p>
+            <p className="mt-1 text-sm text-muted-foreground">Pedidos temporariamente indisponíveis. Volte em breve!</p>
           </div>
         )}
 
         {searchQuery ? (
           <>
-            <div className={`mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${!isOpen ? "pointer-events-none opacity-60" : ""}`}>
+            <div className={`mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${!isOpen ? "pointer-events-none opacity-60" : ""}`}>
               <AnimatePresence mode="popLayout">
                 {searchResults.map((item, index) => (
                   <MenuItemCard key={item.id} item={item} index={index} disabled={!isOpen} />
@@ -191,14 +214,19 @@ export function MenuSection() {
                 ref={(el) => {
                   sectionRefs.current[cat.id] = el
                 }}
-                className="scroll-mt-36 pt-10"
+                className="scroll-mt-40 pt-14"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-primary">{iconMap[cat.icon]}</span>
-                  <h3 className="font-display text-xl font-bold">{cat.name}</h3>
-                  <span className="text-xs text-muted-foreground">({cat.items.length})</span>
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/30 text-primary">
+                    {iconMap[cat.icon]}
+                  </span>
+                  <h3 className="font-serif text-2xl font-medium tracking-tight sm:text-3xl">{cat.name}</h3>
+                  <span className="hairline hidden flex-1 sm:block" />
+                  <span className="ml-auto shrink-0 text-[11px] uppercase tracking-[0.2em] text-muted-foreground sm:ml-0">
+                    {cat.items.length} {cat.items.length === 1 ? "item" : "itens"}
+                  </span>
                 </div>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {cat.items.map((item, index) => (
                     <MenuItemCard key={item.id} item={item} index={index} disabled={!isOpen} />
                   ))}
@@ -247,43 +275,51 @@ function MenuItemCard({ item, index, disabled }: { item: MenuItem; index: number
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.2 }}
-        className="group flex gap-4 rounded-2xl border border-border bg-card p-4 hover:border-primary/30 transition-colors"
+        className="card-luxe group flex gap-4 p-3.5"
       >
-        <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-muted">
+        <div className="relative h-[104px] w-[104px] flex-shrink-0 overflow-hidden rounded-xl bg-muted ring-1 ring-white/[0.06]">
           <Image
             src={item.image}
             alt={item.name}
             fill
-            sizes="96px"
+            sizes="104px"
             quality={75}
             loading="lazy"
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         </div>
-        <div className="flex flex-1 flex-col justify-between min-w-0">
+        <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
           <div>
-            <h3 className="font-semibold text-sm leading-tight">{item.name}</h3>
-            <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2">{item.description}</p>
+            <h3 className="text-[15px] font-semibold leading-snug tracking-tight">{item.name}</h3>
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{item.description}</p>
           </div>
-          <div className="flex items-center justify-between mt-2">
-            <span className="font-display font-bold text-primary">
-              {hasVariants && availableVariants.length > 0 ? (
-                <>A partir de R$ {Math.min(...availableVariants.map((v) => v.price)).toFixed(2).replace(".", ",")}</>
-              ) : (
-                <>R$ {item.price.toFixed(2).replace(".", ",")}</>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-col">
+              {hasVariants && availableVariants.length > 0 && (
+                <span className="whitespace-nowrap text-[10px] uppercase tracking-[0.12em] text-muted-foreground">A partir de</span>
               )}
-            </span>
+              <span className="text-gold whitespace-nowrap font-serif text-lg font-semibold leading-tight">
+                R${" "}
+                {(hasVariants && availableVariants.length > 0
+                  ? Math.min(...availableVariants.map((v) => v.price))
+                  : item.price
+                )
+                  .toFixed(2)
+                  .replace(".", ",")}
+              </span>
+            </div>
             <div className="flex items-center gap-1">
               {canShowQuantity && singleCartItem ? (
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="flex items-center gap-2 rounded-lg bg-secondary px-1"
+                  className="flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-1"
                 >
                   <button
                     onClick={() => !disabled && updateQuantity(singleCartItem.id, singleCartItem.quantity - 1)}
                     disabled={disabled}
-                    className="p-1.5 rounded-md hover:bg-primary/20 transition-colors disabled:opacity-50"
+                    className="rounded-full p-1.5 text-primary transition-colors hover:bg-primary/20 disabled:opacity-50"
                     aria-label={`Remover ${item.name}`}
                   >
                     <Minus className="h-3.5 w-3.5" />
@@ -292,7 +328,7 @@ function MenuItemCard({ item, index, disabled }: { item: MenuItem; index: number
                   <button
                     onClick={() => !disabled && addItem(item)}
                     disabled={disabled}
-                    className="p-1.5 rounded-md hover:bg-primary/20 transition-colors disabled:opacity-50"
+                    className="rounded-full p-1.5 text-primary transition-colors hover:bg-primary/20 disabled:opacity-50"
                     aria-label={`Adicionar mais ${item.name}`}
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -302,7 +338,7 @@ function MenuItemCard({ item, index, disabled }: { item: MenuItem; index: number
                 <button
                   onClick={handleAdd}
                   disabled={disabled}
-                  className="flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-gold h-9 shrink-0 gap-1 px-3.5 text-xs sm:px-4"
                   aria-label={`Adicionar ${item.name}`}
                 >
                   <Plus className="h-3.5 w-3.5" />

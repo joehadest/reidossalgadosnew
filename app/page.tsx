@@ -5,6 +5,7 @@ import { CartProvider } from "@/lib/cart-context"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { MenuSection } from "@/components/menu-section"
+import { BrandStrip } from "@/components/brand-strip"
 import { CartDrawer } from "@/components/cart-drawer"
 import { CheckoutModal } from "@/components/checkout-modal"
 import { StoreInfoModal } from "@/components/store-info-modal"
@@ -25,13 +26,14 @@ function AppContent() {
   const [infoOpen, setInfoOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="storefront grain min-h-screen bg-background text-foreground">
       <Header
         onCartClick={() => setCartOpen(true)}
         onInfoClick={() => setInfoOpen(true)}
       />
       <main className="pt-0">
         <HeroSection />
+        <BrandStrip />
         <MenuSection />
       </main>
       <Footer />

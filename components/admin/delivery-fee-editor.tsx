@@ -115,7 +115,7 @@ export function DeliveryFeeEditor({
           }}
         >
           <header className="shrink-0 border-b border-border px-5 py-5 pr-16 sm:px-6 sm:pr-16">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+            <p className="admin-eyebrow">
               Área de entrega
             </p>
             <DialogTitle

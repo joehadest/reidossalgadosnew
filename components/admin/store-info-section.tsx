@@ -45,6 +45,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import type { AdminSection } from "./admin-sidebar"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 export type StoreNavigationGuard = ((proceed: () => void) => void) | null
 const fieldClass =
@@ -315,19 +316,19 @@ export function StoreInfoSection({
 
   return (
     <div className="store-info-section flex min-w-0 flex-col gap-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <AdminPageHero banner="low">
         <div className="min-w-0">
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="admin-eyebrow">
             Perfil e configurações
           </p>
           <h1
             ref={heading}
             tabIndex={-1}
-            className="font-display text-3xl font-bold tracking-tight outline-none sm:text-4xl"
+            className="admin-page-title text-3xl tracking-tight outline-none sm:text-5xl sm:leading-[1.05]"
           >
-            Informações da loja<span className="text-primary">.</span>
+            Informações da <span className="text-gold italic">loja</span>.
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/65">
             Cuide de cada detalhe que apresenta sua loja aos clientes.
           </p>
         </div>
@@ -340,7 +341,7 @@ export function StoreInfoSection({
           Visualizar loja<span className="sr-only"> (abre em nova aba)</span>
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
-      </header>
+      </AdminPageHero>
       <nav
         aria-label="Seções das informações da loja"
         className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
@@ -567,7 +568,7 @@ export function StoreInfoSection({
                   <div className="px-4 pb-4">
                     <div className="relative -mt-6 flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border-4 border-background bg-secondary">
                       <Image
-                        src="/logo/logoreidossalgados.png"
+                        src="/logo/rei-dos-salgados-emblema.svg"
                         alt="Logotipo da loja"
                         fill
                         sizes="48px"

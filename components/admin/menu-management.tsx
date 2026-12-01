@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { MenuProductImage } from "./menu-product-image"
 import { MenuItemEditor } from "./menu-item-editor"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 const PAGE_SIZE = 12
 
@@ -117,20 +118,17 @@ export function MenuManagement() {
 
   return (
     <div className="menu-management flex min-w-0 flex-col gap-5 sm:gap-6">
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <AdminPageHero banner="profile">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            GESTÃO DE PRODUTOS
-          </div>
+          <p className="admin-eyebrow">Gestão de produtos</p>
           <h1
             ref={heading}
             tabIndex={-1}
-            className="font-display text-3xl font-bold tracking-tight outline-none sm:text-4xl"
+            className="admin-page-title text-3xl tracking-tight outline-none sm:text-5xl sm:leading-[1.05]"
           >
-            Cardápio<span className="text-primary">.</span>
+            <span className="text-gold italic">Cardápio</span>.
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-sm leading-relaxed text-foreground/65">
             Seus produtos, preços e opções em um só lugar.
           </p>
         </div>
@@ -143,9 +141,9 @@ export function MenuManagement() {
           <Plus aria-hidden="true" className="h-4 w-4" />
           Novo produto
         </button>
-      </header>
+      </AdminPageHero>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="stat-grid grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {[
           {
             label: "Produtos cadastrados",

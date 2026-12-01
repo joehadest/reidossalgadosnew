@@ -47,7 +47,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
             <div className="flex items-center justify-between p-4 border-b border-border">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="h-5 w-5 text-primary" />
-                <h2 className="font-display text-lg font-bold">Seu Pedido</h2>
+                <h2 className="font-serif text-xl font-medium">Seu pedido</h2>
                 {totalItems > 0 && (
                   <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
                     {totalItems}
@@ -66,14 +66,26 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
             {/* Items */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               {items.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
-                  <div className="h-16 w-16 rounded-2xl bg-secondary flex items-center justify-center">
-                    <ShoppingBag className="h-8 w-8 text-muted-foreground" />
-                  </div>
+                <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
+                  <picture>
+                    <source type="image/avif" srcSet="/3d/coxinha-rei-320.avif" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/3d/coxinha-rei-320.webp"
+                      alt=""
+                      aria-hidden
+                      width={112}
+                      height={157}
+                      className="h-auto w-28 opacity-90 drop-shadow-[0_24px_30px_rgba(0,0,0,0.6)]"
+                    />
+                  </picture>
                   <div>
-                    <p className="font-semibold">Carrinho vazio</p>
-                    <p className="text-sm text-muted-foreground mt-1">Adicione itens do cardapio</p>
+                    <p className="font-serif text-2xl">Seu pedido está vazio</p>
+                    <p className="mt-1.5 text-sm text-muted-foreground">Escolha seus salgados no cardápio</p>
                   </div>
+                  <button onClick={onClose} className="btn-glass h-11 px-6 text-sm">
+                    Ver cardápio
+                  </button>
                 </div>
               ) : (
                 <div className="flex flex-col gap-3">
@@ -85,7 +97,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -20, height: 0 }}
-                        className="flex gap-3 rounded-xl border border-border bg-card p-3"
+                        className="card-luxe flex gap-3 !rounded-xl p-3"
                       >
                         <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-muted">
                           <Image src={item.image} alt={item.name} fill className="object-cover" sizes="64px" quality={70} loading="lazy" />
@@ -189,7 +201,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                   </div>
                   <div className="flex justify-between font-bold text-base pt-2 border-t border-border">
                     <span>Total</span>
-                    <span className="text-primary">
+                    <span className="text-gold font-serif text-lg">
                       R$ {finalTotal.toFixed(2).replace(".", ",")}
                     </span>
                   </div>
@@ -198,9 +210,9 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                 <button
                   onClick={() => isStoreOpen && onCheckout()}
                   disabled={!isStoreOpen}
-                  className="flex items-center justify-center gap-2 w-full rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-gold h-12 w-full text-sm"
                 >
-                  Finalizar Pedido
+                  Finalizar pedido
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>

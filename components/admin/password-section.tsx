@@ -32,6 +32,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import type { StoreNavigationGuard } from "./store-info-section"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 const emptyForm: PasswordForm = {
   currentPassword: "",
@@ -263,15 +264,15 @@ export function PasswordSection({
 
   return (
     <div className="password-section flex min-w-0 flex-col gap-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <AdminPageHero banner="throne">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+          <p className="admin-eyebrow">
             O cuidado começa pelo acesso
           </p>
-          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Senha de acesso<span className="text-primary">.</span>
+          <h1 className="admin-page-title text-3xl tracking-tight sm:text-5xl sm:leading-[1.05]">
+            Senha de <span className="text-gold italic">acesso</span>.
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/65">
             Atualize a senha do painel e mantenha o acesso nas mãos de quem cuida da loja.
           </p>
         </div>
@@ -279,7 +280,7 @@ export function PasswordSection({
           <LockKeyhole aria-hidden="true" className="h-4 w-4 text-primary" />
           Painel administrativo
         </span>
-      </header>
+      </AdminPageHero>
 
       {saved && (
         <div

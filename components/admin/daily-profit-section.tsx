@@ -12,6 +12,7 @@ import {
   REVENUE_PERIODS, revenueDate, revenueDateRange, revenueMoney as money,
   revenueRange, type RevenueData, type RevenuePeriod,
 } from "@/lib/admin-revenue"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <section className={`dashboard-panel min-w-0 rounded-2xl border border-border bg-card ${className}`}>{children}</section>
@@ -25,7 +26,7 @@ function Change({ current, previous }: { current: number; previous: number }) {
   const Icon = change < 0 ? ArrowDownRight : ArrowUpRight
   return <span className={`inline-flex items-center gap-1 text-xs font-medium ${change < 0 ? "text-rose-300" : change > 0 ? "text-emerald-300" : "text-muted-foreground"}`}><Icon aria-hidden="true" className="h-3.5 w-3.5" />{change > 0 ? "+" : ""}{change.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%<span className="font-normal text-muted-foreground">vs. anterior</span></span>
 }
-const paymentColors = ["#facc15", "#60a5fa", "#a78bfa", "#34d399", "#fb923c"]
+const paymentColors = ["#e2b85c", "#5fbf9a", "#f3dfa8", "#c8794a", "#b98fb8"]
 const time = (date: string) => new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: STORE_TIME_ZONE }).format(new Date(date))
 
 export function DailyProfitSection() {
@@ -103,17 +104,17 @@ export function DailyProfitSection() {
   }
   return (
     <div className="revenue-section flex min-w-0 flex-col gap-5 sm:gap-6">
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <AdminPageHero banner="crown">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground"><span className="h-1.5 w-1.5 rounded-full bg-primary" />FINANCEIRO</div>
-          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Faturamento<span className="text-primary">.</span></h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Acompanhe suas vendas e veja de onde vêm os resultados.</p>
+          <p className="admin-eyebrow">Financeiro</p>
+          <h1 className="admin-page-title text-3xl tracking-tight sm:text-5xl sm:leading-[1.05]"><span className="text-gold italic">Faturamento</span>.</h1>
+          <p className="mt-2 text-sm leading-relaxed text-foreground/65">Acompanhe suas vendas e veja de onde vêm os resultados.</p>
         </div>
         <div className="flex shrink-0 gap-2">
           <button type="button" aria-label="Atualizar faturamento" onClick={() => setRetry((value) => value + 1)} disabled={refreshing} className="dashboard-icon-button h-11 w-11 shrink-0 rounded-xl border border-border bg-card disabled:opacity-50"><RefreshCw aria-hidden="true" className={`h-4 w-4 ${refreshing ? "animate-spin motion-reduce:animate-none" : ""}`} /></button>
           {data && !refreshing ? <a href={`/api/orders/revenue?${key}&format=csv`} download={`faturamento-${data.range.from}-${data.range.to}.csv`} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:flex-none"><Download aria-hidden="true" className="h-4 w-4" />Exportar CSV</a> : <button type="button" disabled className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground opacity-50 sm:flex-none"><Download aria-hidden="true" className="h-4 w-4" />Exportar CSV</button>}
         </div>
-      </header>
+      </AdminPageHero>
 
       <Panel className="p-3 sm:p-4">
         <div className="flex flex-col gap-3 2xl:flex-row 2xl:items-center 2xl:justify-between">
@@ -134,11 +135,11 @@ export function DailyProfitSection() {
 
       {error && <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm"><CircleAlert aria-hidden="true" className="h-5 w-5 shrink-0 text-amber-300" /><p className="min-w-0 flex-1 text-amber-100">{data ? "Não foi possível atualizar. Os últimos dados carregados continuam visíveis." : "Não foi possível carregar o faturamento. Tente novamente."}</p><button type="button" disabled={refreshing} onClick={() => setRetry((value) => value + 1)} className="min-h-10 font-semibold text-amber-300 underline underline-offset-4 disabled:opacity-50">Tentar novamente</button></div>}
 
-      <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 sm:gap-4 xl:grid-cols-4" aria-busy={loading}>
-        {metrics.map((metric) => <Panel key={metric.label} className={`p-4 sm:p-5 ${metric.featured ? "border-primary/25 bg-gradient-to-br from-primary/[0.06] to-card" : ""}`}>
+      <div className="stat-grid grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 sm:gap-4 xl:grid-cols-4" aria-busy={loading}>
+        {metrics.map((metric) => <Panel key={metric.label} className={`p-4 sm:p-5 ${metric.featured ? "stat-featured" : ""}`}>
           <span className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${metric.accent}`}><metric.icon aria-hidden="true" className="h-5 w-5" /></span>
           <h2 className="text-xs font-medium text-muted-foreground">{metric.label}</h2>
-          {loading ? <Skeleton className="my-2 h-9 w-32 max-w-full" /> : <p className={`my-2 break-words font-display text-[23px] font-semibold tracking-tight tabular-nums sm:text-[28px] ${metric.featured ? "text-primary" : ""}`}>{data ? metric.value : "—"}</p>}
+          {loading ? <Skeleton className="my-2 h-9 w-32 max-w-full" /> : <p className={`my-2 break-words font-display text-[23px] font-semibold tracking-tight tabular-nums sm:text-[28px] ${metric.featured ? "text-gold" : ""}`}>{data ? metric.value : "—"}</p>}
           {loading ? <Skeleton className="h-3 w-28 max-w-full" /> : data ? <Change current={metric.current} previous={metric.previous} /> : <span className="text-xs text-muted-foreground">Dados indisponíveis</span>}
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">{metric.note}</p>
         </Panel>)}
@@ -159,16 +160,16 @@ export function DailyProfitSection() {
                 <button type="button" aria-pressed={chartMode === "cumulative"} onClick={() => setChartMode("cumulative")} className={`min-h-9 rounded-md px-3 text-xs font-medium ${chartMode === "cumulative" ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}>Acumulado</button>
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap items-baseline gap-3"><span className="font-display text-2xl font-semibold tabular-nums">{loading ? "Carregando…" : data ? money(total) : "—"}</span><span className="flex items-center gap-1.5 text-xs text-muted-foreground"><span className="h-2 w-2 rounded-full bg-primary" />{selectedLabel}</span></div>
+            <div className="mt-6 flex flex-wrap items-baseline gap-3"><span className="text-gold font-display text-3xl font-semibold tabular-nums">{loading ? "Carregando…" : data ? money(total) : "—"}</span><span className="flex items-center gap-1.5 text-xs text-muted-foreground"><span className="h-2 w-2 rounded-full bg-primary" />{selectedLabel}</span></div>
             <div className="mt-5 h-[230px] min-w-0 sm:h-[270px]">
               {loading ? <Skeleton className="h-full w-full" /> : !data || !count ? <div className="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-border px-4 text-center"><span className="mb-3 rounded-xl bg-secondary p-3"><ChartNoAxesCombined aria-hidden="true" className="h-6 w-6 text-muted-foreground" /></span><p className="text-sm font-medium">{data ? "Nenhuma venda neste período" : "Gráfico indisponível"}</p><p className="mt-2 max-w-xs text-xs leading-relaxed text-muted-foreground">{data ? "Selecione outro período para consultar suas vendas. Novos pedidos aparecerão automaticamente." : "Tente atualizar para carregar os resultados."}</p></div> : <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 10, right: 8, left: -14, bottom: 0 }} accessibilityLayer>
-                  <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#facc15" stopOpacity={0.25} /><stop offset="100%" stopColor="#facc15" stopOpacity={0} /></linearGradient></defs>
-                  <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="4 5" vertical={false} />
+                  <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e2b85c" stopOpacity={0.32} /><stop offset="60%" stopColor="#e2b85c" stopOpacity={0.06} /><stop offset="100%" stopColor="#e2b85c" stopOpacity={0} /></linearGradient></defs>
+                  <CartesianGrid stroke="hsl(35 12% 18% / 0.6)" strokeDasharray="2 6" vertical={false} />
                   <XAxis dataKey="date" tickFormatter={(date: string) => revenueDate(date)} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={24} dy={10} padding={{ left: 8, right: 8 }} />
                   <YAxis width={64} tickFormatter={(value: number) => value >= 1000 ? `${(value / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil` : String(value)} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickLine={false} axisLine={false} />
-                  <Tooltip content={({ active, payload, label }) => active && payload?.length ? <div className="rounded-xl border border-border bg-card p-3 shadow-xl"><p className="text-xs text-muted-foreground">{revenueDate(String(label), true)}</p><p className="mt-1 text-sm font-semibold text-primary">{money(Number(payload[0].value))}</p><p className="mt-1 text-xs text-muted-foreground">{chartMode === "daily" ? `${payload[0].payload.count} pedido(s)` : "Acumulado até esta data"}</p></div> : null} />
-                  <Area type="monotone" dataKey={chartMode === "daily" ? "total" : "cumulative"} stroke="#facc15" strokeWidth={2.5} fill={`url(#${gradient})`} isAnimationActive={false} dot={days === 1 ? { r: 5, fill: "#facc15" } : false} activeDot={{ r: 5, stroke: "#15171c", strokeWidth: 3 }} />
+                  <Tooltip cursor={{ stroke: "hsl(40 66% 56% / 0.35)", strokeDasharray: "3 4" }} content={({ active, payload, label }) => active && payload?.length ? <div className="luxe-dialog relative rounded-2xl border p-3.5"><p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{revenueDate(String(label), true)}</p><p className="text-gold mt-1 font-display text-base font-semibold">{money(Number(payload[0].value))}</p><p className="mt-1 text-xs text-muted-foreground">{chartMode === "daily" ? `${payload[0].payload.count} pedido(s)` : "Acumulado até esta data"}</p></div> : null} />
+                  <Area type="monotone" dataKey={chartMode === "daily" ? "total" : "cumulative"} className="chart-glow" stroke="#e2b85c" strokeWidth={2.5} fill={`url(#${gradient})`} isAnimationActive={false} dot={days === 1 ? { r: 5, fill: "#f7e7b4" } : false} activeDot={{ r: 5, fill: "#f7e7b4", stroke: "#0b0a09", strokeWidth: 3 }} />
                 </AreaChart>
               </ResponsiveContainer>}
             </div>

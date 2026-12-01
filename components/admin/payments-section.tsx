@@ -37,6 +37,7 @@ import {
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog"
 import { PaymentEditor } from "./payment-editor"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 const primary =
   "flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-40"
@@ -150,19 +151,19 @@ export function PaymentsSection() {
   }
   return (
     <div className="payments-section flex min-w-0 flex-col gap-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <AdminPageHero banner="crown34">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+          <p className="admin-eyebrow">
             Do pedido ao pagamento
           </p>
           <h1
             ref={heading}
             tabIndex={-1}
-            className="font-display text-3xl font-bold tracking-tight outline-none sm:text-4xl"
+            className="admin-page-title text-3xl tracking-tight outline-none sm:text-5xl sm:leading-[1.05]"
           >
-            Pagamentos<span className="text-primary">.</span>
+            <span className="text-gold italic">Pagamentos</span>.
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/65">
             Organize as formas de pagamento e deixe a escolha mais simples para seus clientes.
           </p>
         </div>
@@ -174,8 +175,8 @@ export function PaymentsSection() {
           <Plus aria-hidden="true" className="h-4 w-4" />
           Nova forma
         </button>
-      </header>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+      </AdminPageHero>
+      <div className="stat-grid grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
         {stats.map(({ label, value, help, Icon, tone }) => (
           <article
             key={label}

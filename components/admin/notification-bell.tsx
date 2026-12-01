@@ -52,7 +52,7 @@ export function NotificationBell() {
       })
       new Notification("Notificacoes ativadas", {
         body: "Voce sera avisado quando chegar um novo pedido.",
-        icon: "/logo/logoreidossalgados.png",
+        icon: "/logo/rei-dos-salgados-emblema-512.png",
       })
     } else {
       toast.error("Notificacoes nao ativadas", {

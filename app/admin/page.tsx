@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation"
 import { motion, AnimatePresence, MotionConfig } from "framer-motion"
 import { toast } from "sonner"
 import { AdminLogin } from "@/components/admin/admin-login"
+import { CrownLoader } from "@/components/crown-loader"
 import { AdminSidebar, AdminMobileHeader, type AdminSection } from "@/components/admin/admin-sidebar"
 import { DashboardSection } from "@/components/admin/dashboard-section"
 import { MenuManagement } from "@/components/admin/menu-management"
@@ -151,7 +152,7 @@ export default function AdminPage() {
                   : `${newOrders.length} pedido(s) recebido(s)`
                 new Notification(title, {
                   body,
-                  icon: "/logo/logoreidossalgados.png",
+                  icon: "/logo/rei-dos-salgados-emblema-512.png",
                 })
               }
               if (document.hidden) {
@@ -185,11 +186,7 @@ export default function AdminPage() {
   }
 
   if (!hydrated) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-      </div>
-    )
+    return <CrownLoader />
   }
 
   if (!authenticated) {

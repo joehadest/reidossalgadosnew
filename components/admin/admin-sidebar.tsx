@@ -78,9 +78,9 @@ export function AdminSidebar({
     <div className="admin-navigation flex h-full min-h-0 flex-col">
       <div className="flex items-center gap-3 border-b border-border px-5 py-6">
         <div className="flex items-center gap-3">
-          <div className="relative h-10 w-10 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10">
+          <div className="relative h-12 w-12 flex-shrink-0 drop-shadow-[0_4px_14px_rgba(226,184,92,0.25)]">
             <Image
-              src="/logo/logoreidossalgados.png"
+              src="/logo/rei-dos-salgados-emblema.svg"
               alt="Rei dos Salgados"
               fill
               className="object-cover"
@@ -88,7 +88,7 @@ export function AdminSidebar({
             />
           </div>
           <div>
-            <p className="font-display font-bold text-sm leading-tight">Rei dos Salgados</p>
+            <p className="font-serif text-base font-semibold leading-tight tracking-tight">Rei dos Salgados</p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Administração</p>
           </div>
         </div>
@@ -113,7 +113,7 @@ export function AdminSidebar({
             aria-current={activeSection === item.id ? "page" : undefined}
             className={`relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium transition-colors ${
               activeSection === item.id
-                ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/15"
+                ? "bg-gradient-to-r from-primary/[0.14] to-primary/[0.03] text-primary ring-1 ring-inset ring-primary/15 shadow-[inset_2px_0_0_hsl(var(--primary))]"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary"
             }`}
           >
@@ -137,7 +137,7 @@ export function AdminSidebar({
         <Link
           href="/admin/balcao"
           onClick={onMobileClose}
-          className="flex min-h-11 items-center gap-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-2.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
+          className="flex min-h-11 items-center gap-3 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-colors"
         >
           <Store className="h-4 w-4" />
           Balcão
@@ -162,12 +162,12 @@ export function AdminSidebar({
 
   return (
     <>
-      <aside className="hidden lg:flex w-60 flex-shrink-0 flex-col border-r border-border bg-card h-dvh sticky top-0">
+      <aside className="admin-sidebar-surface hidden lg:flex w-64 flex-shrink-0 flex-col border-r border-white/[0.06] h-dvh sticky top-0">
         {sidebarContent}
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={(open) => { if (!open) onMobileClose() }}>
-        <SheetContent side="left" closeLabel="Fechar menu" className="admin-mobile-navigation w-[min(90vw,19rem)] p-0"
+        <SheetContent side="left" closeLabel="Fechar menu" className="admin-mobile-navigation admin-sidebar-surface w-[min(90vw,19rem)] p-0"
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("admin-menu-trigger")?.focus() }}>
           <SheetTitle className="sr-only">Menu administrativo</SheetTitle>
           <SheetDescription className="sr-only">Navegue entre as seções de gestão da loja.</SheetDescription>
@@ -188,7 +188,7 @@ export function AdminMobileHeader({
   mobileOpen: boolean
 }) {
   return (
-    <div className="admin-topbar sticky top-0 z-30 flex min-h-[72px] items-center justify-between gap-3 border-b border-border bg-background/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+    <div className="admin-topbar sticky top-0 z-30 flex min-h-[72px] items-center justify-between gap-3 border-b border-white/[0.06] px-4 backdrop-blur-xl sm:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
       <button
         id="admin-menu-trigger"
@@ -200,9 +200,9 @@ export function AdminMobileHeader({
       >
         <Menu className="h-5 w-5" />
       </button>
-      <span className="hidden text-xs text-muted-foreground lg:inline">Administração</span>
+      <span className="hidden text-[11px] uppercase tracking-[0.18em] text-muted-foreground lg:inline">Administração</span>
       <ChevronRight className="hidden h-3.5 w-3.5 text-muted-foreground lg:block" />
-      <span className="truncate text-sm font-medium">{title}</span>
+      <span className="truncate font-serif text-base font-medium tracking-tight">{title}</span>
       </div>
       <Link href="/" target="_blank" rel="noopener noreferrer" aria-label="Visualizar loja (abre em nova aba)" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-primary">
         <span className="hidden sm:inline">Ver loja</span><ExternalLink className="h-4 w-4" /><span className="sr-only">(abre em nova aba)</span>

@@ -10,6 +10,7 @@ import { OrderCard } from "./order-card"
 import { OrderDetailsDialog } from "./order-details-dialog"
 import { OrderConfirmationDialog, type OrderConfirmation } from "./order-confirmation-dialog"
 import { useOrders } from "./use-orders"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 const PAGE_SIZE = 12
 const PERIODS = [
@@ -84,11 +85,11 @@ export function OrdersSection() {
 
   return (
     <div className="orders-section flex min-w-0 flex-col gap-6">
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <AdminPageHero banner="hero2">
         <div>
-          <p className="mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground"><span className="h-1.5 w-1.5 rounded-full bg-primary" />OPERAÇÃO DA LOJA</p>
-          <h1 id="orders-heading" tabIndex={-1} className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Pedidos<span className="text-primary">.</span></h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Do recebimento à entrega, acompanhe cada etapa.</p>
+          <p className="admin-eyebrow">Operação da loja</p>
+          <h1 id="orders-heading" tabIndex={-1} className="admin-page-title text-3xl tracking-tight sm:text-5xl sm:leading-[1.05]"><span className="text-gold italic">Pedidos</span>.</h1>
+          <p className="mt-2 text-sm leading-relaxed text-foreground/65">Do recebimento à entrega, acompanhe cada etapa.</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <button onClick={refresh} disabled={refreshing || disabled} className="orders-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-semibold disabled:opacity-50"><RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />{refreshing ? "Atualizando…" : "Atualizar"}</button>
@@ -97,12 +98,12 @@ export function OrdersSection() {
             <DropdownMenuContent align="end" className="admin-orders-dialog rounded-xl bg-card p-1.5"><DropdownMenuItem disabled={!result?.globalTotal} onSelect={() => requestConfirmation({ action: "delete-all" })} className="min-h-11 gap-2 rounded-lg text-xs text-rose-300 focus:bg-rose-400/10 focus:text-rose-300"><Trash2 className="h-4 w-4" />Excluir todo o histórico</DropdownMenuItem></DropdownMenuContent>
           </DropdownMenu>
         </div>
-      </header>
+      </AdminPageHero>
 
       {error && <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm"><CircleAlert className="h-5 w-5 shrink-0 text-amber-300" /><p className="min-w-0 flex-1 text-amber-100">{result ? "Não foi possível atualizar. Os últimos pedidos carregados continuam visíveis." : "Não foi possível carregar os pedidos. Tente novamente."}</p><button onClick={refresh} disabled={refreshing || disabled} className="min-h-11 text-xs font-semibold text-amber-300 underline underline-offset-4 disabled:opacity-50">Tentar novamente</button></div>}
 
       <div>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" aria-busy={loading}>
+        <div className="stat-grid grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" aria-busy={loading}>
           {overview.map((card) => <button key={card.status} disabled={disabled} aria-pressed={filters.status === card.status} onClick={() => setFilters((previous) => ({ ...previous, status: previous.status === card.status ? "" : card.status, page: 1 }))}
             className={`dashboard-panel flex min-w-0 flex-col rounded-2xl border bg-card p-4 text-left transition-colors hover:border-primary/30 disabled:opacity-50 sm:p-5 ${filters.status === card.status ? "border-primary/40" : "border-border"}`}>
             <div className="mb-4 flex w-full items-center justify-between"><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.color}`}><card.icon className="h-4 w-4" /></span><span className="font-display text-2xl font-semibold tabular-nums">{loading ? <span className="block h-7 w-8 animate-pulse rounded bg-secondary" /> : result ? counts[card.status] ?? 0 : "—"}</span></div>

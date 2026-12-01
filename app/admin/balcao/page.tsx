@@ -50,6 +50,7 @@ import { CategoryIcon } from "@/components/admin/category-visual"
 import { MenuProductImage } from "@/components/admin/menu-product-image"
 import { CounterOrderPanel } from "@/components/admin/counter-order-panel"
 import { CounterVariantDialog } from "@/components/admin/counter-variant-dialog"
+import { AdminPageHero } from "@/components/admin/admin-page-hero"
 
 const primary =
   "flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
@@ -288,19 +289,19 @@ export default function BalcaoPage() {
     />
   )
   const intro = (
-    <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <AdminPageHero banner="profile" className="mb-6">
       <div>
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+        <p className="admin-eyebrow">
           Um bom atendimento começa aqui
         </p>
         <h1
           ref={heading}
           tabIndex={-1}
-          className="font-display text-3xl font-bold tracking-tight outline-none sm:text-4xl"
+          className="admin-page-title text-3xl tracking-tight outline-none sm:text-5xl sm:leading-[1.05]"
         >
-          Balcão<span className="text-primary">.</span>
+          <span className="text-gold italic">Balcão</span>.
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-foreground/65">
           Escolha os produtos, confira o pedido e registre o atendimento.
         </p>
       </div>
@@ -313,7 +314,7 @@ export default function BalcaoPage() {
         Acompanhar pedidos
         <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
       </Link>
-    </div>
+    </AdminPageHero>
   )
   if (!hydrated)
     return (
@@ -344,11 +345,17 @@ export default function BalcaoPage() {
       <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex min-h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
-              <Store aria-hidden="true" className="h-5 w-5" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/rei-dos-salgados-emblema.svg"
+              alt=""
+              aria-hidden="true"
+              width={44}
+              height={44}
+              className="h-11 w-11 shrink-0 drop-shadow-[0_4px_14px_rgba(226,184,92,0.25)]"
+            />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{store.name || "Rei dos Salgados"}</p>
+              <p className="truncate font-serif text-base font-semibold tracking-tight">{store.name || "Rei dos Salgados"}</p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                 Atendimento no balcão
               </p>

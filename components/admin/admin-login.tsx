@@ -136,7 +136,7 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
   }
 
   return (
-    <div className="admin-workspace admin-login relative isolate flex min-h-[100dvh] flex-col overflow-x-clip bg-background">
+    <div className="admin-workspace admin-login grain relative isolate flex min-h-[100dvh] flex-col overflow-x-clip bg-background">
       <a href="#admin-login-main" className="admin-skip-link">
         Pular para o login
       </a>
@@ -144,8 +144,8 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -left-40 top-12 h-[600px] w-[600px] rounded-full bg-primary/[0.035] blur-[100px]" />
-        <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/[0.025] blur-[100px]" />
+        <div className="absolute -left-40 top-12 h-[600px] w-[600px] rounded-full bg-primary/[0.07] blur-[120px]" />
+        <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/[0.05] blur-[120px]" />
       </div>
       <header className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-3 px-4 py-5 sm:px-8 sm:py-7 lg:px-10 lg:py-5">
         <Link
@@ -154,16 +154,16 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
           aria-label="Rei dos Salgados — voltar à loja"
         >
           <Image
-            src="/logo/logoreidossalgados.png"
+            src="/logo/rei-dos-salgados-emblema.svg"
             alt=""
             width={48}
             height={48}
             sizes="48px"
             loading="eager"
-            className="h-11 w-11 shrink-0 rounded-xl border border-border object-cover sm:h-12 sm:w-12"
+            className="h-12 w-12 shrink-0 drop-shadow-[0_4px_14px_rgba(226,184,92,0.25)] sm:h-14 sm:w-14"
           />
           <div className="min-w-0">
-            <p className="font-display text-sm font-bold sm:text-base">Rei dos Salgados</p>
+            <p className="font-serif text-base font-semibold tracking-tight sm:text-lg">Rei dos Salgados</p>
             <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-[10px]">
               Administração
             </p>
@@ -171,7 +171,7 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
         </Link>
         <Link
           href="/"
-          className="orders-button flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-border px-3 text-xs font-medium text-muted-foreground sm:px-4"
+          className="btn-glass min-h-11 shrink-0 px-4 text-xs font-medium text-muted-foreground"
         >
           <span>Ver loja</span>
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -184,21 +184,23 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
         className="mx-auto grid w-full max-w-[1200px] flex-1 items-start gap-12 px-4 py-6 outline-none sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-center lg:gap-16 lg:px-10 lg:py-6 xl:gap-24"
       >
         <section aria-labelledby="login-brand-title" className="relative hidden min-w-0 lg:block">
-          <div
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo/rei-dos-salgados-emblema.svg"
+            alt=""
             aria-hidden="true"
-            className="absolute -left-8 -top-16 -z-10 h-40 w-40 rounded-full border border-primary/[0.04]"
+            width={132}
+            height={132}
+            className="mb-9 h-[132px] w-[132px] drop-shadow-[0_20px_40px_rgba(226,184,92,0.18)]"
           />
-          <p className="flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
-            <span className="h-px w-7 bg-primary/70" />
-            Sua loja, bem cuidada
-          </p>
+          <p className="eyebrow">Sua loja, bem cuidada</p>
           <h2
             id="login-brand-title"
-            className="mt-6 font-display text-[44px] font-bold leading-[1.12] tracking-tight xl:text-[54px]"
+            className="mt-6 font-serif text-[46px] font-medium leading-[1.05] tracking-[-0.02em] xl:text-[58px]"
           >
             O sabor é da casa.
             <br />
-            <span className="text-primary">A gestão é sua.</span>
+            <span className="text-gold italic">A gestão é sua.</span>
           </h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
             Tudo o que você precisa para organizar os pedidos, cuidar do cardápio e acompanhar sua
@@ -228,14 +230,14 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
         <div className="mx-auto w-full min-w-0 max-w-[440px] lg:mx-0">
           <section
             aria-labelledby="login-title"
-            className="dashboard-panel relative overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_80px_rgba(0,0,0,0.2)]"
+            className="dashboard-panel relative overflow-hidden rounded-3xl border border-white/[0.07] bg-card/80 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9),0_0_0_1px_hsl(40_66%_56%/0.06)] backdrop-blur-xl"
           >
             <div
               aria-hidden="true"
               className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
             />
             <div className="p-5 sm:p-7">
-              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/15 bg-primary/[0.07] text-primary">
+              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-primary/30 bg-primary/[0.08] text-primary shadow-[0_0_30px_-8px_hsl(40_66%_56%/0.5)]">
                 <KeyRound aria-hidden="true" className="h-5 w-5" />
               </span>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
@@ -243,9 +245,9 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
               </p>
               <h1
                 id="login-title"
-                className="mt-2.5 font-display text-[28px] font-bold leading-tight tracking-tight sm:text-[32px]"
+                className="mt-2.5 font-serif text-[32px] font-medium leading-tight tracking-tight sm:text-[38px]"
               >
-                Bem-vindo de volta<span className="text-primary">.</span>
+                Bem-vindo de <span className="text-gold italic">volta</span>.
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Entre para continuar cuidando da sua loja.
@@ -281,7 +283,7 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
                     spellCheck={false}
                     aria-invalid={fieldInvalid}
                     aria-describedby={`login-password-hint${error ? " login-error" : ""}${capsLock ? " login-caps" : ""}`}
-                    className={`min-h-14 w-full min-w-0 scroll-mt-8 rounded-xl border bg-background py-3 pl-11 pr-14 text-base placeholder:text-muted-foreground disabled:opacity-50 sm:text-sm ${fieldInvalid ? "border-red-400/60" : "border-border"}`}
+                    className={`min-h-14 w-full min-w-0 scroll-mt-8 rounded-xl border bg-background/70 py-3 pl-11 pr-14 text-base transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-primary/50 focus:shadow-[0_0_0_4px_hsl(40_66%_56%/0.1)] disabled:opacity-50 sm:text-sm ${fieldInvalid ? "border-red-400/60" : "border-border"}`}
                     placeholder="Digite sua senha"
                   />
                   <button
@@ -328,7 +330,7 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="mt-6 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60"
+                  className="btn-gold mt-6 min-h-14 w-full !rounded-xl px-4 text-sm disabled:cursor-wait disabled:opacity-60"
                 >
                   {busy ? (
                     <>
