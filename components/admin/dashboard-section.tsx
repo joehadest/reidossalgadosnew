@@ -255,7 +255,7 @@ export function DashboardSection({ onNavigate }: { onNavigate: (section: AdminSe
 
         <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-1">
           <Panel className="relative overflow-hidden p-5 sm:p-6">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(closest-side,hsl(40_66%_56%/0.18),transparent)]" />
             <div className="relative flex items-center justify-between gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo/rei-dos-salgados-emblema.svg" alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 drop-shadow-[0_6px_16px_rgba(226,184,92,0.3)]" />

@@ -144,8 +144,8 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -left-40 top-12 h-[600px] w-[600px] rounded-full bg-primary/[0.07] blur-[120px]" />
-        <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/[0.05] blur-[120px]" />
+        <div className="absolute -left-40 top-12 h-[600px] w-[600px] rounded-full bg-[radial-gradient(closest-side,hsl(40_66%_56%/0.10),transparent)]" />
+        <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,hsl(40_66%_56%/0.07),transparent)]" />
       </div>
       <header className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-3 px-4 py-5 sm:px-8 sm:py-7 lg:px-10 lg:py-5">
         <Link

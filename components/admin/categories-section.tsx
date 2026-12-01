@@ -493,7 +493,7 @@ export function CategoriesSection() {
             className="dashboard-panel relative min-w-0 overflow-hidden rounded-3xl border border-border bg-card p-5 sm:p-6"
             aria-labelledby="category-preview-heading"
           >
-            <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-24 h-64 w-64 rounded-full bg-primary/[0.09] blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,hsl(40_66%_56%/0.16),transparent)]" />
             <p className="admin-eyebrow !mb-2">Visão do cliente</p>
             <h2 id="category-preview-heading" className="font-serif text-2xl font-medium tracking-tight">
               Um cardápio <span className="text-gold italic">organizado</span>
@@ -506,7 +506,7 @@ export function CategoriesSection() {
 
             {/* Mockup do celular com a vitrine real */}
             <div className="relative mx-auto mt-7 w-full max-w-[250px]">
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-1/2 h-10 w-3/4 -translate-x-1/2 rounded-full bg-primary/25 blur-2xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-1/2 h-10 w-3/4 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(40_66%_56%/0.45),transparent)]" />
               <span aria-hidden="true" className="absolute -left-[3px] top-24 h-10 w-[3px] rounded-l-sm bg-gradient-to-b from-[#4a3c2a] to-[#2a231b]" />
               <span aria-hidden="true" className="absolute -left-[3px] top-36 h-14 w-[3px] rounded-l-sm bg-gradient-to-b from-[#4a3c2a] to-[#2a231b]" />
               <span aria-hidden="true" className="absolute -right-[3px] top-28 h-16 w-[3px] rounded-r-sm bg-gradient-to-b from-[#4a3c2a] to-[#2a231b]" />
